@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sorry Ammu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+overflow:hidden;
+font-family:'Pacifico',cursive;
+background:#ffd6e7;
+}
+
+.page{
+display:none;
+width:100vw;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+background:linear-gradient(135deg,#ffd6e7,#ffc1d6,#ffe8f0);
+position:absolute;
+top:0;
+left:0;
+}
+
+.active{
+display:flex;
+animation:fade .8s;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+h1{
+color:#d63384;
+padding:20px;
+max-width:900px;
+}
+
+.next{
+position:absolute;
+bottom:30px;
+right:30px;
+font-size:1.3rem;
+cursor:pointer;
+color:#c2185b;
+}
+
+.next:hover{
+transform:scale(1.1);
+}
+
+.gift{
+font-size:140px;
+cursor:pointer;
+animation:pulse 1.5s infinite;
+filter:drop-shadow(0 0 15px pink);
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.15);}
+100%{transform:scale(1);}
+}
+
+.blood{
+font-size:2.8rem;
+margin-top:30px;
+color:darkred;
+text-shadow:
+0 0 10px red,
+0 0 20px red;
+}
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:30px;
+font-size:1.2rem;
+cursor:pointer;
+margin-top:20px;
+font-family:'Pacifico',cursive;
+}
+
+.yes{
+background:#ff4d88;
+color:white;
+}
+
+#no{
+position:absolute;
+padding:15px 30px;
+color:#555;
+font-size:1.2rem;
+}
+
+.final{
+font-size:2.7rem;
+color:#d63384;
+line-height:1.8;
+padding:20px;
+}
+
+.float{
+position:absolute;
+animation:fly linear forwards;
+pointer-events:none;
+}
+
+@keyframes fly{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-120px);
+opacity:0;
+}
+}
+
+.sparkle{
+position:absolute;
+animation:spark 2s linear infinite;
+pointer-events:none;
+}
+
+@keyframes spark{
+0%{opacity:0;transform:scale(.5);}
+50%{opacity:1;transform:scale(1.2);}
+100%{opacity:0;transform:scale(.5);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page active" id="page1">
+<h1>I AM SORRY AMMU, I TOOK OFF LEAVE 🥲</h1>
+<div class="next" onclick="showPage(2)">NEXT PAGE ➜</div>
+</div>
+
+<div class="page" id="page2">
+<h1>AS AN APOLOGY TAKE THESE KISSES 💋</h1>
+<div class="gift" onclick="showPage(3)">💝</div>
+</div>
+
+<div class="page" id="page3">
+
+<h1 style="font-size:4rem;">
+💋 💋 💋 💋 💋 💋 💋
+</h1>
+
+<div class="blood">
+WILL YOU FORGIVE ME?
+</div>
+
+<button class="yes" onclick="showPage(4)">
+YES ❤️
+</button>
+
+<div id="no">NO 😏</div>
+
+</div>
+
+<div class="page" id="page4">
+<div class="final">
+THANK YOUUU 🥰💝 <br><br>
+I LOVE YOU SO MUCH 🥰❤️ <br>
+MY LITTLE SNOWFLAKE ❄️💖
+</div>
+</div>
+
+<script>
+
+function showPage(num){
+document.querySelectorAll(".page")
+.forEach(p=>p.classList.remove("active"));
+
+document.getElementById("page"+num)
+.classList.add("active");
+}
+
+function createHeart(){
+
+let heart=document.createElement("div");
+
+const emojis=["❤️","💖","💕","💗","💘","💋"];
+
+heart.innerHTML=
+emojis[Math.floor(Math.random()*emojis.length)];
+
+heart.className="float";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=
+(20+Math.random()*40)+"px";
+
+heart.style.animationDuration=
+(3+Math.random()*4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},7000);
+}
+
+setInterval(createHeart,250);
+
+function createSparkle(){
+
+let s=document.createElement("div");
+
+s.className="sparkle";
+s.innerHTML="✨";
+
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+s.style.fontSize=(15+Math.random()*25)+"px";
+
+document.body.appendChild(s);
+
+setTimeout(()=>{
+s.remove();
+},2000);
+
+}
+
+setInterval(createSparkle,500);
+
+const no=document.getElementById("no");
+
+function moveNo(){
+
+const x=Math.random()*(window.innerWidth-150);
+const y=Math.random()*(window.innerHeight-150);
+
+no.style.left=x+"px";
+no.style.top=y+"px";
+}
+
+no.addEventListener("mouseover",moveNo);
+no.addEventListener("click",moveNo);
+
+</script>
+
+</body>
+</html>
